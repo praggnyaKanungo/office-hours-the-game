@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "confidently-wrong-student",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "secrets": {
+    // Locally this comes from .dev.vars, which git ignores.
+    "required": ["GEMINI_API_KEY"]
+  }
+}

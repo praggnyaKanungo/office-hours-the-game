@@ -1,0 +1,90 @@
+.start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.start h1 {
+  max-width: 14em;
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  line-height: 1;
+}
+
+.subtitle {
+  margin: 0.6rem 0 0;
+  font-family: var(--pixel-font);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.start-intro {
+  max-width: 34rem;
+  margin: 1.1rem 0 2.2rem;
+  font-size: 1.15rem;
+  text-wrap: balance;
+}
+
+.start-intro p {
+  margin: 0 0 0.6rem;
+}
+
+.start h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+}
+
+.student-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 1.25rem 0.5rem 0.9rem;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.student-card .student {
+  width: min(70%, 9rem);
+}
+
+.card-theo {
+  background: #ffd9a8;
+}
+
+.card-maya {
+  background: #ffc4d3;
+}
+
+.card-kit {
+  background: #d5c6ff;
+}
+
+.student-name {
+  margin-top: 0.8rem;
+  font: 600 1.6rem/1.2 var(--pixel-font);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .student-card:hover .student,
+  .student-card:focus-visible .student {
+    animation: hop 0.6s steps(6) infinite;
+  }
+}

@@ -1,0 +1,60 @@
+.background-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  align-self: end;
+  margin: 0;
+  padding: 0.5rem 1.25rem 1.25rem;
+  border: 0;
+}
+
+/* Floating the legend lets it sit on the same line as the colors. */
+.background-picker legend {
+  float: left;
+  padding: 0;
+  font: 500 1rem var(--pixel-font);
+}
+
+.background-picker input {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border: 3px solid var(--on-background);
+  cursor: pointer;
+}
+
+.background-picker input:checked {
+  box-shadow:
+    0 0 0 3px var(--background),
+    0 0 0 6px var(--on-background);
+}
+
+.background-picker input:focus-visible {
+  outline-offset: 8px;
+}
+
+.swatch-blue {
+  background: #bfe6ee;
+}
+
+.swatch-pink {
+  background: #ffcbd9;
+}
+
+.swatch-black {
+  background: #0d0b12;
+}
+
+.swatch-white {
+  background: #ffffff;
+}
+
+/* With room beside the game, the picker stays in the corner of the window. */
+@media (min-width: 80rem) {
+  .background-picker {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+  }
+}

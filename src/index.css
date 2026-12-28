@@ -1,0 +1,162 @@
+@import '@fontsource/pixelify-sans/latin-500.css';
+@import '@fontsource/pixelify-sans/latin-600.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+
+:root {
+  color-scheme: light;
+  --ink: #2b2140;
+  --paper: #fff6e0;
+  --yellow: #ffd04f;
+  --coral: #ff8f6b;
+  --lilac: #e4d9ff;
+  --success: #1c6350;
+  --success-background: #cdeed9;
+  --error: #8c2318;
+  --error-background: #ffd9d1;
+  --pixel-font: 'Pixelify Sans', monospace;
+}
+
+/*
+ * The colors that depend on the player's background:
+ *   --on-background  text and rings directly on the background
+ *   --outline        the outline of boxes and buttons
+ *   --soft-panel     the quiet box around what the player said
+ */
+:root {
+  --background: #bfe6ee;
+  --on-background: var(--ink);
+  --outline: var(--ink);
+  --soft-panel: #dff2f6;
+}
+
+[data-background='pink'] {
+  --background: #ffcbd9;
+  --soft-panel: #ffe8ee;
+}
+
+[data-background='black'] {
+  --background: #0d0b12;
+  --on-background: var(--paper);
+  --outline: #a797cf;
+  --soft-panel: #2c2638;
+}
+
+[data-background='white'] {
+  --background: #ffffff;
+  --soft-panel: #eee9f6;
+}
+
+/* The students have dark outlines, so on black they get a light edge. */
+[data-background='black'] :is(.stage, .quiz) .student {
+  filter: drop-shadow(3px 0 var(--paper)) drop-shadow(-3px 0 var(--paper))
+    drop-shadow(0 3px var(--paper)) drop-shadow(0 -3px var(--paper));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--on-background);
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  /* The pixel font's joined "fi" looks like an A. */
+  font-variant-ligatures: none;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+.credit {
+  padding: 0 1.25rem 1rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+h1,
+h2 {
+  font-family: var(--pixel-font);
+  font-weight: 600;
+}
+
+code {
+  padding: 0.05em 0.35em;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 0.92em;
+}
+
+/* A chunky outline with the corner pixels missing. */
+.pixel-box {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 -4px var(--outline),
+    0 4px var(--outline),
+    -4px 0 var(--outline),
+    4px 0 var(--outline);
+}
+
+.button {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  background: var(--coral);
+  box-shadow:
+    inset 0 -4px rgb(43 33 64 / 0.25),
+    0 -4px var(--outline),
+    0 4px var(--outline),
+    -4px 0 var(--outline),
+    4px 0 var(--outline);
+  color: var(--ink);
+  font: 600 1.15rem var(--pixel-font);
+  cursor: pointer;
+}
+
+.button-secondary {
+  background: var(--yellow);
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.button:disabled {
+  background: #d9d0c4;
+  color: #564d6b;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--on-background);
+  outline-offset: 4px;
+}
+
+::placeholder {
+  color: #655d78;
+  opacity: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

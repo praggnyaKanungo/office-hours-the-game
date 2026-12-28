@@ -1,0 +1,62 @@
+.history {
+  width: min(36rem, calc(100vw - 2.5rem));
+  max-height: min(40rem, calc(100dvh - 3rem));
+  padding: 0;
+  border: 0;
+}
+
+.history[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.history::backdrop {
+  background: rgb(43 33 64 / 0.55);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 4px solid var(--ink);
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.history-messages {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.history-messages li {
+  max-width: 88%;
+}
+
+.history-messages .from-player {
+  justify-self: end;
+}
+
+.history-messages strong {
+  font-family: var(--pixel-font);
+  font-weight: 500;
+}
+
+.history-messages p {
+  margin: 0.2rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--lilac);
+  overflow-wrap: anywhere;
+}
+
+.history-messages .from-player p {
+  background: var(--yellow);
+}

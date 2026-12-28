@@ -1,0 +1,71 @@
+.student {
+  display: block;
+  overflow: visible;
+}
+
+.eyes-closed,
+.mouth-talking {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .student {
+    animation: breathe 1.6s steps(2, jump-none) infinite alternate;
+  }
+
+  .student.face-happy {
+    animation: hop 0.7s steps(6) infinite;
+  }
+
+  .student:not(.face-happy) .eyes-open {
+    animation: hide-briefly 4.2s step-end infinite;
+  }
+
+  .student:not(.face-happy) .eyes-closed {
+    animation: show-briefly 4.2s step-end infinite;
+  }
+
+  .is-talking .mouth {
+    animation: hide-half 0.26s step-end infinite;
+  }
+
+  .is-talking .mouth-talking {
+    animation: show-half 0.26s step-end infinite;
+  }
+}
+
+@keyframes breathe {
+  to {
+    transform: translateY(2%);
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-9%);
+  }
+}
+
+@keyframes hide-briefly {
+  95% {
+    opacity: 0;
+  }
+}
+
+@keyframes show-briefly {
+  95% {
+    opacity: 1;
+  }
+}
+
+@keyframes hide-half {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes show-half {
+  50% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,122 @@
+.game {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 1.5rem;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  line-height: 1.1;
+}
+
+.game-header .button {
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.code-line {
+  margin: 0;
+  text-align: center;
+}
+
+.stage {
+  height: clamp(11rem, 38dvh, 21rem);
+  margin: 1rem 0 1.75rem;
+}
+
+.stage .student {
+  height: 100%;
+  margin: 0 auto;
+}
+
+.dialogue {
+  position: relative;
+  padding: 1.6rem 1.4rem 1.1rem;
+}
+
+.name-tag {
+  position: absolute;
+  top: -1.1rem;
+  left: 1.1rem;
+  margin: 0;
+  padding: 0.15rem 0.8rem;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--outline);
+  color: white;
+  font-size: 1.2rem;
+}
+
+.dialogue-text {
+  min-height: 3.2em;
+  margin: 0;
+  font-size: clamp(1.1rem, 2.6vw, 1.3rem);
+  overflow-wrap: anywhere;
+}
+
+.not-typed-yet {
+  opacity: 0;
+}
+
+.you-said {
+  margin-block: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--soft-panel);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin-block: 0 1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--error-background);
+  color: var(--error);
+}
+
+.composer {
+  display: flex;
+  gap: 1rem;
+  padding: 0.25rem;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thinking {
+    animation: pulse 1.2s steps(3) infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* On narrow screens the quiz button gets its own row, so make some room. */
+@media (max-width: 40rem) {
+  .stage {
+    height: clamp(8rem, 24dvh, 16rem);
+  }
+
+  .composer {
+    flex-wrap: wrap;
+  }
+
+  .composer .button-secondary {
+    flex-basis: 100%;
+  }
+}
