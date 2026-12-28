@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "test": "vitest",
     "worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy --secrets-file .dev.vars",
     "chat": "node scripts/chat.ts",
     "judge": "node scripts/tryJudge.ts",
     "preview": "vite preview"
@@ -21,6 +22,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

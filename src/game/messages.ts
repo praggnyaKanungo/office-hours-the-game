@@ -6,6 +6,12 @@ export type ChatMessage = {
   text: string
 }
 
+/** How many of the latest messages the Worker gets to see. */
+export const RECENT_MESSAGES = 12
+
+/** The longest message a player can send. */
+export const MAX_MESSAGE_LENGTH = 500
+
 export type MisconceptionId = 'equals_means_equal'
 
 /** Everything the browser or terminal may send to the Worker. */

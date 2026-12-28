@@ -1,11 +1,16 @@
-import type {
-  ChatMessage,
-  MisconceptionId,
-  TurnRequest,
+import {
+  type ChatMessage,
+  MAX_MESSAGE_LENGTH,
+  type MisconceptionId,
+  RECENT_MESSAGES,
+  type TurnRequest,
 } from '../src/game/messages.ts'
 import { STUDENTS, type StudentId } from '../src/game/students.ts'
 
 const MISCONCEPTION_IDS: MisconceptionId[] = ['equals_means_equal']
+
+// Gemini writes the student's replies, so they can be longer than a player's message.
+const MAX_REPLY_LENGTH = 4000
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -24,6 +29,8 @@ function parseMessage(value: unknown): ChatMessage | null {
   const { from, text } = value
   if (from !== 'player' && from !== 'student') return null
   if (typeof text !== 'string' || text.trim() === '') return null
+  const maxLength = from === 'player' ? MAX_MESSAGE_LENGTH : MAX_REPLY_LENGTH
+  if (text.length > maxLength) return null
   return { from, text }
 }
 
@@ -40,6 +47,7 @@ export function parseTurnRequest(value: unknown): TurnRequest | null {
   if (typeof confidence !== 'number') return null
   if (!(confidence >= 0 && confidence <= 1)) return null
   if (!Array.isArray(messages)) return null
+  if (messages.length > RECENT_MESSAGES) return null
 
   const parsed = messages.map(parseMessage)
   if (!parsed.every((message) => message !== null)) return null

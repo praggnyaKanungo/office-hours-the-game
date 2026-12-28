@@ -1,11 +1,8 @@
 import type { TurnRequest, TurnResult } from '../game/messages.ts'
 
-/** How many of the latest messages the Worker gets to see. */
-export const RECENT_MESSAGES = 12
-
 /**
  * Sends one turn to the Worker. Throws an Error with a readable message if it
- * fails. The browser leaves `baseUrl` empty, and the terminal chat sets it.
+ * fails. `baseUrl` is empty when the Worker is at the same address as the page.
  */
 export async function playTurn(
   request: TurnRequest,
@@ -23,7 +20,11 @@ export async function playTurn(
     | null
     | undefined
   if (!response || !data) {
-    throw new Error("Can't reach your student. Is `npm run worker` running?")
+    // Vite sets `import.meta.env`, so the terminal chat doesn't have it.
+    const hint = import.meta.env?.PROD
+      ? 'Try again in a bit.'
+      : 'Is `npm run worker` running?'
+    throw new Error(`Can't reach your student. ${hint}`)
   }
   if (!response.ok) throw new Error(data.error)
   return data

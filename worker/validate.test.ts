@@ -29,6 +29,8 @@ describe('parseTurnRequest', () => {
     ['confidence that is not a number', { ...valid, confidence: '0.9' }],
     ['no messages', { ...valid, messages: [] }],
     ['a blank message', { ...valid, messages: [{ from: 'player', text: ' ' }] }],
+    ['a very long message', { ...valid, messages: [{ from: 'player', text: 'a'.repeat(501) }] }],
+    ['too many messages', { ...valid, messages: Array(13).fill({ from: 'player', text: 'hi' }) }],
     ['an unknown speaker', { ...valid, messages: [{ from: 'system', text: 'hi' }] }],
     ['the student speaking last', { ...valid, messages: [{ from: 'student', text: 'hi' }] }],
   ])('rejects %s', (_case, body) => {

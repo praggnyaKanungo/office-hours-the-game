@@ -1,8 +1,8 @@
 // Talk to a student in the terminal. Keep `npm run worker` running in another window.
 import { stdin, stdout } from 'node:process'
 import { createInterface } from 'node:readline/promises'
-import { RECENT_MESSAGES, playTurn } from '../src/chat/playTurn.ts'
-import type { ChatMessage } from '../src/game/messages.ts'
+import { playTurn } from '../src/chat/playTurn.ts'
+import { type ChatMessage, RECENT_MESSAGES } from '../src/game/messages.ts'
 import { OPENING_LINE, STARTING_CONFIDENCE, getMood } from '../src/game/student.ts'
 import { getStudent } from '../src/game/students.ts'
 

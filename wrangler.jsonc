@@ -1,10 +1,15 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "confidently-wrong-student",
+  "name": "office-hours",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "secrets": {
-    // Locally this comes from .dev.vars, which git ignores.
+    // Both `npm run worker` and `npm run deploy:worker` read this from .dev.vars, which git ignores.
     "required": ["GEMINI_API_KEY"]
-  }
+  },
+  // Keeps one small counter for each visitor.
+  "durable_objects": {
+    "bindings": [{ "name": "VISITOR_LIMIT", "class_name": "VisitorLimit" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitorLimit"] }]
 }

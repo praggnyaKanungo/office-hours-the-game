@@ -1,4 +1,5 @@
 import { type FormEvent, useRef, useState } from 'react'
+import { MAX_MESSAGE_LENGTH } from '../game/messages.ts'
 import { GAME_NAME } from '../game/name.ts'
 import { getMood } from '../game/student.ts'
 import type { Student } from '../game/students.ts'
@@ -117,6 +118,7 @@ export function ChatPage({ student, chat, onStartQuiz }: ChatPageProps) {
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           placeholder={`Ask ${student.name} something…`}
+          maxLength={MAX_MESSAGE_LENGTH}
           autoComplete="off"
           autoFocus
         />

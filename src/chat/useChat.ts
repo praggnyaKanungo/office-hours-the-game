@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import type { ChatMessage } from '../game/messages.ts'
+import { type ChatMessage, RECENT_MESSAGES } from '../game/messages.ts'
 import { OPENING_LINE, STARTING_CONFIDENCE } from '../game/student.ts'
 import type { StudentId } from '../game/students.ts'
-import { RECENT_MESSAGES, playTurn } from './playTurn.ts'
+import { playTurn } from './playTurn.ts'
+import { WORKER_URL } from './workerUrl.ts'
 
 /** Everything the chat page needs to know about the current game. */
 export function useChat(studentId: StudentId) {
@@ -21,12 +22,15 @@ export function useChat(studentId: StudentId) {
     setError(null)
 
     try {
-      const turn = await playTurn({
-        studentId,
-        misconceptionId: 'equals_means_equal',
-        confidence,
-        messages: nextMessages.slice(-RECENT_MESSAGES),
-      })
+      const turn = await playTurn(
+        {
+          studentId,
+          misconceptionId: 'equals_means_equal',
+          confidence,
+          messages: nextMessages.slice(-RECENT_MESSAGES),
+        },
+        WORKER_URL,
+      )
       setConfidence(turn.confidence)
       setMessages([...nextMessages, { from: 'student', text: turn.reply }])
       return true

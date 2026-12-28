@@ -49,7 +49,13 @@ function App() {
         <StartPage onChoose={setStudent} />
       )}
       <BackgroundPicker value={background} onChange={setBackground} />
-      <footer className="credit">Created By Praggnya Kanungo 2026</footer>
+      <footer>
+        <p>
+          For players 18 and over in the US. The students are AI, and your
+          messages go to Google Gemini, so don't share personal information.
+        </p>
+        <p>Created By Praggnya Kanungo 2026</p>
+      </footer>
     </>
   )
 }
